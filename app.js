@@ -28,15 +28,15 @@ function renderDrone(){
 function renderReels(){const grid=$('reel-grid');grid.innerHTML=selectFilms(films,'Reels & Vertical Video').slice(0,4).map(f=>filmCard(f,true)).join('');bindImageFallback(grid);}
 function renderCatalog(){
  const collectionCopy={
-  'Showreel':{title:t('Satu reel.<br><em>Banyak sudut pandang.</em>','One reel.<br><em>Many perspectives.</em>'),intro:t('Showreel drone 2026, FPV, dan showreel 2022.','The 2026 drone reel, the FPV reel, and the 2022 showreel.')},
-  'Aerial & FPV':{title:t('Video <em>aerial & FPV.</em>','Aerial & <em>FPV films.</em>'),intro:t('Properti, kawasan, dan alam dari udara, dari gambar luas sampai fly-through FPV.','Property, developments, and nature from the air, from wide establishing views to FPV fly-throughs.')},
-  'TVC - Videographer':{title:t('TVC & <em>video brand.</em>','TVC & <em>brand films.</em>'),intro:t('Karya saya sebagai videografer di produksi TVC dan video brand.','My work as a videographer on TVC and brand film productions.')},
-  'Event - Videographer':{title:t('Video <em>event.</em>','Event <em>films.</em>'),intro:t('Karya saya sebagai videografer di festival musik, lari massal, pameran, acara perusahaan, dan perayaan budaya.','My work as a videographer at music festivals, mass runs, exhibitions, corporate gatherings, and cultural celebrations.')},
-  'Reels & Vertical Video':{title:t('Dibuat untuk <em>di-scroll.</em>','Made for <em>the scroll.</em>'),intro:t('Video vertikal untuk promosi properti, kampanye brand, dan media sosial.','Vertical videos for property promotions, brand campaigns, and social media.')}
+  'Showreel':{title:t('Showreel','Showreels'),intro:t('Ada showreel drone 2026, FPV, dan showreel lama dari 2022.','The 2026 drone reel, the FPV reel, and an older one from 2022.')},
+  'Aerial & FPV':{title:t('Video <em>aerial & FPV.</em>','Aerial & <em>FPV films.</em>'),intro:t('Rumah, kawasan, sampai pulau, direkam pakai drone aerial dan FPV.','Houses, developments, even an island, filmed with aerial and FPV drones.')},
+  'TVC - Videographer':{title:t('TVC & <em>video brand.</em>','TVC & <em>brand films.</em>'),intro:t('TVC dan video brand yang saya kerjakan sebagai videografer.','TVCs and brand films I worked on as a videographer.')},
+  'Event - Videographer':{title:t('Video <em>event.</em>','Event <em>films.</em>'),intro:t('Festival musik, acara lari, pameran, acara perusahaan, dan perayaan budaya yang saya rekam sebagai videografer.','Music festivals, mass runs, exhibitions, corporate gatherings, and cultural celebrations I filmed as a videographer.')},
+  'Reels & Vertical Video':{title:t('Video <em>vertikal</em>','Vertical <em>video</em>'),intro:t('Kebanyakan promo properti dan konten brand, dibuat untuk Reels dan Shorts.','Mostly property promos and brand content, shot for Reels and Shorts.')}
  };
  const copy=collectionCopy[category];
  $('work-title').innerHTML=copy?.title||t('Karya <em>pilihan.</em>','Selected <em>films.</em>');
- $('work-intro').innerHTML=copy?.intro||t('Event, TVC, aerial, dan reels. Pilih kategori atau cari nama tempat.','Events, TVCs, aerials, and reels. Pick a category or search for a place.');
+ $('work-intro').innerHTML=copy?.intro||t('Pilih kategorinya, atau cari langsung nama tempat atau acaranya.','Pick a category, or search for a place or event.');
  filtered=selectFilms(films,category,els.search.value,els.sort.value);
  const shown=filtered.slice(0,visible),phone=category==='Reels & Vertical Video';
  els.grid.className=phone?'film-grid phone-grid':category==='Showreel'?'film-grid showreel-grid':'film-grid';
@@ -75,7 +75,7 @@ function setDetails(){
  $('dialog-mode').textContent=mode==='preview'?t('Cuplikan 10 detik, tanpa suara','10-second preview, muted'):queue.length?t('Putar berurutan','Playlist'):t('Sedang diputar','Now playing');
  $('youtube-link').href=`https://www.youtube.com/watch?v=${current.id}`;
  $('watch-full').hidden=mode==='full';$('replay-preview').hidden=true;$('preview-progress').hidden=mode!=='preview';$('preview-progress-fill').style.width='0%';
- els.status.textContent=mode==='preview'?t('Tanpa suara, berhenti setelah 10 detik.','A quick look. Muted, and stops after 10 seconds.'):t('Gunakan kontrol video untuk suara, teks, dan layar penuh.','Use the video controls for sound, captions, and fullscreen.');
+ els.status.textContent=mode==='preview'?t('Tanpa suara, berhenti setelah 10 detik.','Muted, stops after 10 seconds.'):t('Gunakan kontrol video untuk suara, teks, dan layar penuh.','Use the video controls for sound, captions, and fullscreen.');
  $('playlist-controls').hidden=mode==='preview'||!queue.length;$('queue-list').hidden=mode==='preview'||!queue.length;
  if(queue.length)renderQueue();
 }
@@ -87,12 +87,12 @@ function renderQueue(){
 }
 function previewComplete(){
  if(ended||mode!=='preview')return;ended=true;clearPlayer();
- showMessage(t('Cuplikan selesai. Tonton video penuh untuk cerita lengkapnya.','Preview complete. Watch the full film to see the whole story.'));
+ showMessage(t('Cuplikannya habis. Mau lanjut nonton yang penuh?','That’s the end of the preview. Want to watch the full film?'));
  $('preview-progress-fill').style.width='100%';els.status.textContent=t('Cuplikan 10 detik selesai.','10-second preview finished. Playback has stopped.');$('replay-preview').hidden=false;
 }
 function playbackError(text){clearPlayer();showMessage(text);els.status.textContent=t('Video ini juga bisa dibuka langsung di YouTube.','You can also open this film directly on YouTube.');if(mode==='preview')$('replay-preview').hidden=false;}
 async function startPlayer(){
- const mySession=++session;clearPlayer();ended=false;setDetails();showMessage(t('Membuka video…','Opening your film…'),true);
+ const mySession=++session;clearPlayer();ended=false;setDetails();showMessage(t('Memuat video…','Loading the film…'),true);
  try{
   await loadYouTube();if(mySession!==session||!els.dialog.open)return;
   const isPreview=mode==='preview';budget=isPreview?new PreviewBudget():null;
@@ -110,7 +110,7 @@ async function startPlayer(){
       if(event.data===YT.PlayerState.ENDED)previewComplete();
      }else if(event.data===YT.PlayerState.ENDED){
       if(queue.length&&$('autoplay-next').checked&&queueIndex<queue.length-1)playQueue(queueIndex+1);
-      else els.status.textContent=queue.length?t('Video selesai. Pilih video berikutnya kapan saja.','Film finished. Choose the next film whenever you’re ready.'):t('Video selesai. Silakan lihat karya lainnya.','Film finished. Explore another story in the collection.');
+      else els.status.textContent=queue.length?t('Video selesai. Pilih video berikutnya kapan saja.','Film finished. Choose the next film whenever you’re ready.'):t('Videonya sudah selesai.','Film finished.');
      }
     },
     onError:event=>{if(mySession!==session)return;playbackError(event.data===101||event.data===150?t('Pemilik video ini mematikan pemutaran di situs lain. Tonton di YouTube.','This film’s owner has disabled embedded playback. Open it on YouTube to watch.'):t('Video tidak bisa diputar di sini. Coba lagi atau buka di YouTube.','This film could not be played here. Please try again or open it on YouTube.'));},

@@ -24,7 +24,7 @@ document.addEventListener('click',e=>{
 function briefText(){
  const en=root.lang==='en',purpose=document.querySelector('[name=purpose]:checked'),service=$('brief-service').selectedOptions[0];
  const date=$('brief-date').value&&new Date($('brief-date').value+'T00:00').toLocaleDateString(en?'en-GB':'id-ID',{day:'numeric',month:'long',year:'numeric'});
- return [[en?'Hi Yohanes, I found your portfolio website.':'Halo Yohanes, saya lihat website portofolio Anda.'],
+ return [[en?'Hi Yohanes, I just looked at your portfolio site.':'Halo Yohanes, saya habis lihat website portofolionya.'],
   [en?'Name':'Nama',$('brief-name').value.trim()],
   [en?'I need':'Kebutuhan',en?purpose.dataset.valueEn:purpose.value],
   [en?'Type':'Jenis video',service.textContent],
