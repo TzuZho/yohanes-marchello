@@ -38,3 +38,23 @@ $('brief-email').addEventListener('click',()=>{if($('brief-form').reportValidity
 }
 // The floating button steps aside where the page already offers the same action.
 for(const [selector,name] of [['.hero-visual','at-hero'],['#contact','at-contact']])new IntersectionObserver(([entry])=>document.body.classList.toggle(name,entry.isIntersecting)).observe(document.querySelector(selector));
+// 3D extras load after the page itself, and only where they will run well.
+{
+const flight=document.getElementById('flight'),gl=document.createElement('canvas').getContext('webgl2');
+if(gl&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData){
+ gl.getExtension('WEBGL_lose_context')?.loseContext();
+ flight.hidden=false;
+ flight.addEventListener('click',e=>{const b=e.target.closest('[data-open-film]');if(b)document.dispatchEvent(new CustomEvent('film:open',{detail:b.dataset.openFilm}));});
+ const load=()=>import('./flight.js').then(m=>m.start()).catch(()=>{flight.hidden=true;});
+ if(document.readyState==='complete')load();else window.addEventListener('load',load,{once:true});
+}
+}
+// A link such as /#contact should still land there after the films finish loading above it.
+{
+const target=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+if(target){
+ const settle=new ResizeObserver(()=>target.scrollIntoView({behavior:'instant'})),stop=()=>settle.disconnect();
+ settle.observe(document.body);setTimeout(stop,4000);
+ for(const type of ['wheel','touchstart','keydown','pointerdown'])window.addEventListener(type,stop,{once:true,passive:true});
+}
+}
