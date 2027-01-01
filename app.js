@@ -142,8 +142,6 @@ function handleFilmClick(e){
 const preview=e.target.closest('[data-preview]'),film=e.target.closest('[data-film]');if(preview){e.preventDefault();openFilm(preview.dataset.preview,'preview');}else if(film){e.preventDefault();openFilm(film.dataset.film);}}
 for(const id of ['drone-reels','drone-work'])$(id).addEventListener('click',handleFilmClick);
 $('copy-link').addEventListener('click',async()=>{const url=new URL(location.pathname,location.href);url.searchParams.set('film',current.id);try{await navigator.clipboard.writeText(url.href);els.status.textContent=t('Link disalin.','Link copied.');}catch{els.status.textContent=url.href;}});
-// Screens inside the 3D flight open the same player.
-document.addEventListener('film:open',e=>openFilm(e.detail));
 document.addEventListener('site:language',()=>{if(films.length)renderAll();});
 els.grid.addEventListener('click',handleFilmClick);$('reel-grid').addEventListener('click',handleFilmClick);
 $('hero-play').addEventListener('click',()=>{const showreel=films.find(f=>f.id===DRONE_REELS[0])||films[0];if(showreel)openFilm(showreel.id);});

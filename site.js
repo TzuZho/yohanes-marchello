@@ -38,14 +38,12 @@ $('brief-email').addEventListener('click',()=>{if($('brief-form').reportValidity
 }
 // The floating button steps aside where the page already offers the same action.
 for(const [selector,name] of [['.hero-visual','at-hero'],['#contact','at-contact']])new IntersectionObserver(([entry])=>document.body.classList.toggle(name,entry.isIntersecting)).observe(document.querySelector(selector));
-// 3D extras load after the page itself, and only where they will run well.
+// The hero drone loads after the page itself, and only where it will run well.
 {
-const flight=document.getElementById('flight'),gl=document.createElement('canvas').getContext('webgl2');
+const gl=document.createElement('canvas').getContext('webgl2');
 if(gl&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData){
  gl.getExtension('WEBGL_lose_context')?.loseContext();
- flight.hidden=false;
- flight.addEventListener('click',e=>{const b=e.target.closest('[data-open-film]');if(b)document.dispatchEvent(new CustomEvent('film:open',{detail:b.dataset.openFilm}));});
- const load=()=>import('./flight.js').then(m=>m.start()).catch(()=>{flight.hidden=true;});
+ const load=()=>import('./flight.js').then(m=>m.start()).catch(()=>{});
  if(document.readyState==='complete')load();else window.addEventListener('load',load,{once:true});
 }
 }
